@@ -8,6 +8,8 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 APP = "電工一種 学科 合格予測（非公式）"
+APP_ID = "6820077137"
+APP_STORE = f"https://apps.apple.com/jp/app/id{APP_ID}"
 MAIL = "appfactorycloud@gmail.com"
 UPDATED = "2026年10月4日"
 LAW_DATE = "2026年10月1日"
@@ -27,6 +29,7 @@ def page(fname: str, title: str, body: str, desc: str) -> None:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-itunes-app" content="app-id={APP_ID}">
 <title>{title} | {APP}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="icon.png">
@@ -64,6 +67,7 @@ def page(fname: str, title: str, body: str, desc: str) -> None:
 
 
 SUPPORT = f"""<h2>サポート</h2>
+<p class="appstore"><a class="appstore-btn" href="{APP_STORE}">App Storeでダウンロード</a></p>
 <p>「{APP}」をご利用いただきありがとうございます。分野ごとの正答率を本番の出題数に当てはめて合格ライン(30問)までの距離を表示し、四肢択一・○×演習・暗記カード・本番形式の模擬試験・回路図つき計算ドリル・重要数値の早見表で学習できるアプリです。</p>
 
 <div class="card">
